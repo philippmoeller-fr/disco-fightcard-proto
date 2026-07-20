@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DLM Tandem Fightcard (Prototype)</title>
+<style>
+  :root{
+    --bg:#0f1220; --card:#171a2b; --line:#2a2f45; --ink:#eef0f7; --muted:#9aa2c0;
+    --a:#025dfe; --a2:#7aa2ff; --mentee:#ff6b9d; --mentor:#5ad1c9; --warn:#ffcf5c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b2140,#0f1220 60%);
+    color:var(--ink);font:15px/1.5 "Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:22px 18px 34px}
+  .kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted)}
+  .kicker b{color:var(--a2);font-weight:700}
+  h1{font-size:22px;margin:8px 0 2px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+  .card{background:linear-gradient(180deg,#191d30,#141728);border:1px solid var(--line);
+    border-radius:18px;padding:0;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .band{display:flex;align-items:stretch}
+  .fighter{flex:1;padding:22px 18px;text-align:center;position:relative}
+  .fighter .role{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+  .fighter.mentee .role{color:var(--mentee)}
+  .fighter.mentor .role{color:var(--mentor)}
+  .avatar{width:74px;height:74px;border-radius:50%;margin:12px auto 10px;display:grid;
+    place-items:center;font-size:26px;font-weight:800;color:#0f1220}
+  .mentee .avatar{background:linear-gradient(135deg,#ff9ec3,#ff6b9d)}
+  .mentor .avatar{background:linear-gradient(135deg,#8ff0e8,#5ad1c9)}
+  .fighter .name{font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .fighter .meta{color:var(--muted);font-size:12.5px;margin-top:3px}
+  .vs{width:56px;display:grid;place-items:center;background:
+    repeating-linear-gradient(180deg,transparent,transparent 6px,rgba(255,255,255,.03) 6px,rgba(255,255,255,.03) 12px)}
+  .vs span{font-weight:900;font-size:15px;color:var(--a2);border:1px solid var(--line);
+    background:#0f1220;border-radius:999px;width:38px;height:38px;display:grid;place-items:center}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+  .tag{font-size:11px;color:var(--ink);background:rgba(122,162,255,.12);border:1px solid var(--line);
+    padding:3px 9px;border-radius:999px}
+  .strip{border-top:1px solid var(--line);background:#12152444;padding:14px 18px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .strip .cell .l{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .strip .cell .v{font-size:13px;font-weight:700;margin-top:2px}
+  .cta{display:flex;gap:10px;padding:16px 18px;border-top:1px solid var(--line)}
+  .btn{flex:1;text-align:center;padding:11px;border-radius:12px;font-weight:700;font-size:13px;
+    text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#0f1220}
+  .btn.p{background:var(--a);border-color:var(--a);color:#fff}
+  .foot{color:var(--muted);font-size:11px;text-align:center;margin-top:14px}
+  /* probe panel */
+  details.probe{margin-top:20px;border:1px dashed var(--warn);border-radius:12px;background:#1a160b}
+  details.probe summary{cursor:pointer;padding:10px 14px;font-weight:800;color:var(--warn);
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .probe pre{margin:0;padding:0 14px 14px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;
+    color:#ffe9ad;white-space:pre-wrap;word-break:break-all}
+  .badge{display:inline-block;font-size:10px;background:var(--warn);color:#1a160b;font-weight:800;
+    border-radius:6px;padding:1px 6px;margin-left:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker"><b>DLM Pilot 2027</b> · Digital Leadership Mentoring <span class="badge">PROTOTYPE</span></div>
+  <h1 id="cardTitle">Dein Tandem</h1>
+  <div class="sub" id="cardSub">Deine Mentoring-Partnerschaft auf einen Blick.</div>
+
+  <div class="card">
+    <div class="band">
+      <div class="fighter mentee">
+        <div class="role">Mentee</div>
+        <div class="avatar" id="mI">MW</div>
+        <div class="name" id="mN">Mareike Wolf</div>
+        <div class="meta" id="mM">Teamleiterin Produkt · Nordlicht GmbH</div>
+        <div class="tags" id="mT"></div>
+      </div>
+      <div class="vs"><span>×</span></div>
+      <div class="fighter mentor">
+        <div class="role">Mentorin</div>
+        <div class="avatar" id="tI">KB</div>
+        <div class="name" id="tN">Dr. Katharina Berg</div>
+        <div class="meta" id="tM">Bereichsleiterin · Aurora AG</div>
+        <div class="tags" id="tT"></div>
+      </div>
+    </div>
+    <div class="strip">
+      <div class="cell"><div class="l">Tandem</div><div class="v" id="sTandem">01</div></div>
+      <div class="cell"><div class="l">Laufzeit</div><div class="v">Apr–Jul 2027</div></div>
+      <div class="cell"><div class="l">Nächster Termin</div><div class="v">Kick Off, 14.04.</div></div>
+    </div>
+    <div class="cta">
+      <a class="btn p" id="contactBtn" href="#">Nachricht schreiben</a>
+      <a class="btn" href="#">Termin planen</a>
+    </div>
+  </div>
+
+  <div class="foot">Fightcard-Prototyp für die Disco-Evaluation. Design ist Platzhalter, FR-Branding folgt später.</div>
+
+  <details class="probe" open>
+    <summary>Probe: was empfängt dieses iframe? (Dynamic-Ceiling-Test)</summary>
+    <pre id="probeOut">initialisiere…</pre>
+  </details>
+</div>
+
+<script>
+  // ---- hardcoded-per-tandem content (admin picks tandem via ?tandem= at embed-config time) ----
+  var TANDEMS = {
+    "01": {title:"Tandem 01 · Dein Tandem",
+      mI:"MW", mN:"Mareike Wolf", mM:"Teamleiterin Produkt · Nordlicht GmbH", mT:["Führung 0–2 J.","Kommunikation"],
+      tI:"KB", tN:"Dr. Katharina Berg", tM:"Bereichsleiterin · Aurora AG", tT:["15 J. Führung","Team-Aufbau"],
+      contact:"mailto:philipp.moeller+disco-mentor-a@female-resources.de"},
+    "02": {title:"Tandem 02 · Dein Tandem",
+      mI:"JS", mN:"Jana Schuster", mM:"Projektleiterin · Hafenwerk KG", mT:["Neu in Führung","Sichtbarkeit"],
+      tI:"RL", tN:"Renate Lang", tM:"Geschäftsführerin · Meridian GmbH", tT:["20 J. Führung","Strategie"],
+      contact:"mailto:philipp.moeller+disco-mentor-b@female-resources.de"}
+  };
+  function qp(n){return new URLSearchParams(location.search).get(n);}
+  var t = (qp("tandem")||"01").padStart(2,"0");
+  var d = TANDEMS[t] || TANDEMS["01"];
+  function set(id,v){var e=document.getElementById(id); if(e) e.textContent=v;}
+  function tags(id,arr){var e=document.getElementById(id); if(e){e.innerHTML=""; arr.forEach(function(x){var s=document.createElement("span");s.className="tag";s.textContent=x;e.appendChild(s);});}}
+  document.getElementById("cardTitle").textContent = "Dein Tandem";
+  set("mI",d.mI); set("mN",d.mN); set("mM",d.mM); tags("mT",d.mT);
+  set("tI",d.tI); set("tN",d.tN); set("tM",d.tM); tags("tT",d.tT);
+  set("sTandem", t);
+  document.getElementById("contactBtn").href = d.contact;
+
+  // ---- instrumentation: what viewer/auth context does Disco pass into this iframe? ----
+  var log = [];
+  function dump(){document.getElementById("probeOut").textContent = log.join("\n");}
+  function add(k,v){log.push(k.padEnd(16)+": "+v); dump();}
+  add("time", new Date().toISOString());
+  add("tandem(from url)", t);
+  add("location.href", location.href);
+  add("location.search", location.search || "(none)");
+  add("document.referrer", document.referrer || "(empty)");
+  try { add("in iframe?", (window.self!==window.top) ? "YES (embedded)" : "no (top-level)"); }
+  catch(e){ add("in iframe?", "YES (cross-origin, top blocked)"); }
+  // try to read ancestor origin (browsers expose location.ancestorOrigins in Chromium)
+  try { add("ancestorOrigins", (location.ancestorOrigins && location.ancestorOrigins.length) ? Array.from(location.ancestorOrigins).join(", ") : "(none)"); }
+  catch(e){ add("ancestorOrigins", "(unavailable)"); }
+  add("cookies visible", document.cookie ? document.cookie : "(none)");
+  // listen for anything the Disco parent frame posts to us
+  var got=false;
+  window.addEventListener("message", function(ev){
+    got=true;
+    add("postMessage", "origin="+ev.origin+" data="+ (typeof ev.data==="string"? ev.data : JSON.stringify(ev.data)).slice(0,300));
+  });
+  // proactively ask the parent for identity, in case Disco answers
+  try{ window.parent.postMessage({type:"whoami",from:"fr-fightcard-probe"}, "*"); add("sent whoami", "posted to parent (*)"); }catch(e){ add("sent whoami","blocked: "+e.message); }
+  setTimeout(function(){ if(!got) add("postMessage","(none received after 4s)"); }, 4000);
+</script>
+</body>
+</html>
